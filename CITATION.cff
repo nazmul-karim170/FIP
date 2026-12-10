@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "FIP: Fisher Information guided Purification against Backdoor Attacks"
+type: software
+authors:
+  - family-names: Karim
+    given-names: Nazmul
+  - family-names: Arafat
+    given-names: Abdullah Al
+  - family-names: Rakin
+    given-names: Adnan Siraj
+  - family-names: Guo
+    given-names: Zhishan
+  - family-names: Rahnavard
+    given-names: Nazanin
+repository-code: "https://github.com/nazmul-karim170/FIP"
+license: MIT
+keywords:
+  - backdoor defense
+  - backdoor purification
+  - Fisher information
+  - loss smoothness
+  - AI security
+preferred-citation:
+  type: conference-paper
+  title: "Fisher Information guided Purification against Backdoor Attacks"
+  authors:
+    - family-names: Karim
+      given-names: Nazmul
+    - family-names: Arafat
+      given-names: Abdullah Al
+    - family-names: Rakin
+      given-names: Adnan Siraj
+    - family-names: Guo
+      given-names: Zhishan
+    - family-names: Rahnavard
+      given-names: Nazanin
+  collection-title: "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS '24)"
+  publisher:
+    name: ACM
+  year: 2024
+  doi: "10.1145/3658644.3690250"
+  url: "https://arxiv.org/abs/2409.00863"
