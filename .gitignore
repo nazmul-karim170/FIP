@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+data/cifar-10-batches-py/
+data/cifar-10-python.tar.gz
+logs/
+save/
+*.th
+*.pth

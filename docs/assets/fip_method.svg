@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" width="980" height="440" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="980" height="440" fill="#ffffff"/>
+  <text x="490" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">FIP: Fisher Information guided Purification</text>
+
+  <!-- inputs -->
+  <rect x="20" y="70" width="190" height="70" rx="8" fill="#fee2e2" stroke="#b91c1c"/>
+  <text x="115" y="98" text-anchor="middle" font-weight="bold" fill="#0f172a">Backdoored model θ_0</text>
+  <text x="115" y="118" text-anchor="middle" fill="#334155">converged to a sharp minimum</text>
+
+  <rect x="20" y="170" width="190" height="70" rx="8" fill="#e0f2fe" stroke="#0369a1"/>
+  <text x="115" y="198" text-anchor="middle" font-weight="bold" fill="#0f172a">Small clean set D_val</text>
+  <text x="115" y="218" text-anchor="middle" fill="#334155">e.g. 1% of the training data</text>
+
+  <!-- FIM once -->
+  <rect x="240" y="120" width="215" height="70" rx="8" fill="#f1f5f9" stroke="#475569"/>
+  <text x="347" y="148" text-anchor="middle" font-weight="bold" fill="#0f172a">Fisher information F_0</text>
+  <text x="347" y="168" text-anchor="middle" fill="#334155">diag(F_0) on θ_0, computed once</text>
+  <line x1="210" y1="105" x2="238" y2="140" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+  <line x1="210" y1="205" x2="238" y2="172" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- objective -->
+  <rect x="490" y="60" width="300" height="200" rx="10" fill="#ede9fe" stroke="#6d28d9"/>
+  <text x="640" y="86" text-anchor="middle" font-weight="bold" fill="#0f172a">Purification objective (Eq. 8)</text>
+  <text x="640" y="116" text-anchor="middle" font-size="15" fill="#0f172a">min  L(θ) + η_F·Tr(F) + (η_r/2)·L_r</text>
+  <text x="505" y="150" fill="#334155">• L(θ): cross-entropy on D_val</text>
+  <text x="505" y="172" fill="#334155">• Tr(F) ≈ Tr(H) ≥ σ(H) (Lemma 1):</text>
+  <text x="520" y="190" fill="#334155">pushes the model to a smoother minimum</text>
+  <text x="505" y="214" fill="#334155">• L_r = Σ diag(F_0)_i (θ_i − θ_0_i)²:</text>
+  <text x="520" y="232" fill="#334155">clean-accuracy retainer</text>
+  <line x1="455" y1="155" x2="488" y2="155" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- output -->
+  <rect x="830" y="120" width="130" height="70" rx="8" fill="#dcfce7" stroke="#15803d"/>
+  <text x="895" y="148" text-anchor="middle" font-weight="bold" fill="#0f172a">Purified model</text>
+  <text x="895" y="168" text-anchor="middle" fill="#334155">low ASR, high ACC</text>
+  <line x1="790" y1="155" x2="828" y2="155" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+  <!-- f-FIP -->
+  <rect x="490" y="290" width="300" height="120" rx="10" fill="#fff7ed" stroke="#c2410c" stroke-dasharray="5 4"/>
+  <text x="640" y="316" text-anchor="middle" font-weight="bold" fill="#9a3412">Fast FIP (f-FIP, Eq. 9)</text>
+  <text x="505" y="342" fill="#334155">θ_i = U_i Σ_i V_i^T, with U_i and V_i frozen</text>
+  <text x="505" y="364" fill="#334155">tune only the spectral shift δ_i:</text>
+  <text x="520" y="384" fill="#334155">Σ'_i = diag(ReLU(σ_i + δ_i))</text>
+  <text x="505" y="402" fill="#334155">far fewer tunable parameters, about 5x faster</text>
+  <line x1="640" y1="288" x2="640" y2="262" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#a)"/>
+
+  <!-- insight -->
+  <rect x="20" y="290" width="430" height="120" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="235" y="316" text-anchor="middle" font-weight="bold" fill="#0f172a">Observation (Sec. 4)</text>
+  <text x="35" y="342" fill="#334155">Compared with benign models, backdoored models converge to</text>
+  <text x="35" y="362" fill="#334155">sharper minima: a larger λ_max and Tr(H) of the loss Hessian.</text>
+  <text x="35" y="386" fill="#334155">Re-optimising towards a smoother minimum, while staying</text>
+  <text x="35" y="404" fill="#334155">close to θ_0 in the clean-important directions, removes the backdoor.</text>
+</svg>
